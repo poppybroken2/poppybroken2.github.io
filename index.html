@@ -26,7 +26,7 @@
       backdrop-filter: blur(6px);
     }
 
-    /* Left column: Discord card stacked above info card */
+    /* Left column: Discord card, Pronouns.page link, then info card */
     .left-stack {
       position: fixed;
       top: 20px;
@@ -35,10 +35,10 @@
       width: 240px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .discord-badge {
+    .link-card {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -48,7 +48,7 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .discord-badge:hover {
+    .link-card:hover {
       transform: translateY(-2px);
       background: rgba(34, 34, 40, 0.94);
     }
@@ -61,24 +61,38 @@
       flex-shrink: 0;
     }
 
-    .discord-text {
+    .pronouns-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #c71585;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .card-text {
       display: flex;
       flex-direction: column;
       line-height: 1.25;
       min-width: 0;
     }
 
-    .discord-label {
+    .card-label {
       font-size: 11px;
       color: #b5bac1;
     }
 
-    .discord-name {
+    .card-name {
       font-size: 15px;
       font-weight: 700;
     }
 
-    .discord-handle {
+    .card-handle {
       font-size: 12px;
       color: #dbdee1;
       overflow: hidden;
@@ -260,16 +274,30 @@
 <body>
   <div class="left-stack">
     <a
-      class="card discord-badge"
+      class="card link-card"
       href="https://discord.com"
       target="_blank"
       rel="noopener noreferrer"
     >
       <img src="logo.png" alt="Poppy Discord avatar" class="discord-avatar" />
-      <div class="discord-text">
-        <span class="discord-label">Discord</span>
-        <span class="discord-name">Poppy</span>
-        <span class="discord-handle">@brokenpoppy</span>
+      <div class="card-text">
+        <span class="card-label">Discord</span>
+        <span class="card-name">Poppy</span>
+        <span class="card-handle">@brokenpoppy</span>
+      </div>
+    </a>
+
+    <a
+      class="card link-card"
+      href="https://pronouns.page"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div class="pronouns-icon" aria-hidden="true">/</div>
+      <div class="card-text">
+        <span class="card-label">Pronouns.page</span>
+        <span class="card-name">She/her</span>
+        <span class="card-handle">@brokenpoppy</span>
       </div>
     </a>
 
@@ -308,7 +336,7 @@
   </aside>
 
   <div class="bottom-left">
-    <img src="flag.png" alt="Zephyra flag" class="flag-img" />
+    <img src="logo.png" alt="Zephyra flag" class="flag-img" />
     <button class="music-btn" id="musicToggle" type="button">Play Music</button>
     <audio id="bgMusic" src="music.mp3" loop></audio>
   </div>
