@@ -178,6 +178,25 @@
       background: rgba(24, 24, 28, 0.9);
     }
 
+    video-card {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 20;
+      width: 240px;
+      padding: 10px;
+    }
+
+    .video-card video,
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 10px;
+      display: block;
+      background: #000000;
+    }
+    
     /* Right card */
     .right-card {
       position: fixed;
@@ -255,6 +274,7 @@
     /* Stack cleanly on small screens */
     @media (max-width: 900px) {
       .left-stack,
+      .video-card,
       .right-card,
       .bottom-left,
       .bottom-right {
@@ -326,6 +346,13 @@
     </div>
   </main>
 
+  <div class="card video-card">
+    <video controls preload="metadata" poster="avatar.png">
+      <source src="video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  
   <aside class="card right-card">
     <h2>About my Country</h2>
     <ul>
