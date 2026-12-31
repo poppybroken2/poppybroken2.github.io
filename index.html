@@ -25,7 +25,7 @@
     }
 
     .side-card {
-      width: 280px;
+      width: 260px;
       padding: 20px;
       background: rgba(35, 36, 44, 0.85);
       backdrop-filter: blur(6px);
@@ -34,6 +34,10 @@
       line-height: 1.5;
       font-size: 14px;
       z-index: 2;
+    }
+
+    .side-card--right {
+      width: 245px;
     }
 
     .side-card h2 {
@@ -58,7 +62,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
       z-index: 2;
     }
 
@@ -73,25 +77,59 @@
     .center-profile h1 {
       font-size: 32px;
       font-weight: 700;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
     .tagline {
-      font-size: 16px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(35, 36, 44, 0.72);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
-    .cta-button {
+    .copy-handle {
+      border: none;
+      background: rgba(35, 36, 44, 0.78);
+      color: #ffffff;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-handle:hover {
+      background: rgba(88, 101, 242, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .button-row {
       margin-top: 6px;
-      padding: 12px 24px;
-      background: #5865f2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cta-button,
+    .secondary-button {
+      padding: 11px 22px;
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
       border-radius: 8px;
+      border: none;
+      cursor: pointer;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .cta-button {
+      background: #5865f2;
     }
 
     .cta-button:hover {
@@ -99,14 +137,61 @@
       transform: translateY(-2px);
     }
 
-    .corner-flag {
+    .secondary-button {
+      background: rgba(35, 36, 44, 0.85);
+      backdrop-filter: blur(6px);
+    }
+
+    .secondary-button:hover {
+      background: rgba(55, 57, 70, 0.95);
+      transform: translateY(-2px);
+    }
+
+    .bottom-left {
       position: fixed;
       left: 24px;
       bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .flag-button {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .flag-button:hover {
+      transform: scale(1.04);
+    }
+
+    .corner-flag {
+      display: block;
       width: 110px;
       border-radius: 6px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      z-index: 5;
+    }
+
+    .music-toggle {
+      border: none;
+      background: rgba(35, 36, 44, 0.85);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .music-toggle:hover {
+      background: rgba(88, 101, 242, 0.9);
     }
 
     .friend-card {
@@ -132,11 +217,42 @@
       background: rgba(88, 101, 242, 0.9);
     }
 
+    .friend-avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
     .friend-avatar {
       width: 44px;
       height: 44px;
       border-radius: 50%;
       object-fit: cover;
+      display: block;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #747f8d;
+      border: 2px solid #23242c;
+    }
+
+    .status-dot.online {
+      background: #23a55a;
+    }
+
+    .status-dot.idle {
+      background: #f0b232;
+    }
+
+    .status-dot.dnd {
+      background: #f23f43;
     }
 
     .friend-info {
@@ -160,15 +276,80 @@
       opacity: 0.85;
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 16, 22, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(35, 36, 44, 0.94);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+      line-height: 1.55;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .modal-card h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      padding-right: 28px;
+    }
+
+    .modal-card p + p {
+      margin-top: 10px;
+    }
+
+    .modal-flag {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
     @media (max-width: 900px) {
       body {
         flex-direction: column;
         justify-content: flex-start;
         gap: 20px;
-        padding-bottom: 100px;
+        padding-bottom: 110px;
       }
 
-      .side-card {
+      .side-card,
+      .side-card--right {
         width: 100%;
         max-width: 420px;
       }
@@ -193,17 +374,30 @@
     <img src="logo.png" alt="Poppy avatar" class="avatar" />
     <h1>Poppy</h1>
     <p class="tagline">Just a Doll</p>
-    <a
-      class="cta-button"
-      href="https://discord.gg/rgx9MfHYS"
-      target="_blank"
-      rel="noopener noreferrer"
+    <button
+      type="button"
+      class="copy-handle"
+      id="copyHandleBtn"
+      data-handle="CHANGE_THIS_POPPY_USERNAME"
     >
-      Join our Country
-    </a>
+      @CHANGE_THIS_POPPY_USERNAME
+    </button>
+    <div class="button-row">
+      <a
+        class="cta-button"
+        href="CHANGE_THIS_INVITE_LINK"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Join our Country
+      </a>
+      <button type="button" class="secondary-button" id="openLoreBtn">
+        Zephyra Lore
+      </button>
+    </div>
   </main>
 
-  <aside class="side-card">
+  <aside class="side-card side-card--right">
     <h2>About my Country</h2>
     <ul>
       <li>Name-Zephyra.</li>
@@ -212,20 +406,40 @@
     </ul>
   </aside>
 
-  <img src="flag.png" alt="Zephyra flag" class="corner-flag" />
+  <div class="bottom-left">
+    <button
+      type="button"
+      class="flag-button"
+      id="openFlagBtn"
+      aria-label="Preview Zephyra flag"
+    >
+      <img src="flag.png" alt="Zephyra flag" class="corner-flag" />
+    </button>
+    <button type="button" class="music-toggle" id="musicToggleBtn">
+      Play Music
+    </button>
+    <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+  </div>
 
   <a
     class="friend-card"
+    id="alysiaCard"
     href="https://discord.com"
+    data-discord-id="CHANGE_THIS_ALYSIA_USER_ID"
     target="_blank"
     rel="noopener noreferrer"
   >
-    <img src="friend.png" alt="Friend avatar" class="friend-avatar" />
+    <div class="friend-avatar-wrap">
+      <img src="friend.png" alt="Alysia avatar" class="friend-avatar" />
+      <span class="status-dot" id="alysiaStatus" title="Offline"></span>
+    </div>
     <div class="friend-info">
       <span class="friend-label">Queen of Country</span>
       <span class="friend-name">Alysia</span>
       <span class="friend-handle">alysia.celeste</span>
     </div>
   </a>
-</body>
-</html>
+
+  <div class="modal-backdrop" id="loreModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loreTitle">
+      <button type="button" class="modal-close" data-close="loreModal" aria-label="Close">×</button>
