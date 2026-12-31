@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poppy — Zephyra</title>
+  <title>Poppy</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,388 +16,289 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: #ffffff;
       background: url("bg.jpg") center / cover no-repeat fixed;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 32px;
-      position: relative;
       overflow-x: hidden;
     }
 
-    .side-card {
-      width: 260px;
-      padding: 20px;
-      background: rgba(35, 36, 44, 0.85);
+    .card {
+      background: rgba(24, 24, 28, 0.86);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       backdrop-filter: blur(6px);
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      line-height: 1.5;
-      font-size: 14px;
-      z-index: 2;
     }
 
-    .side-card--right {
-      width: 245px;
+    /* Left column: Discord card stacked above info card */
+    .left-stack {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 20;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .side-card h2 {
-      font-size: 16px;
+    .discord-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .discord-badge:hover {
+      transform: translateY(-2px);
+      background: rgba(34, 34, 40, 0.94);
+    }
+
+    .discord-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .discord-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .discord-label {
+      font-size: 11px;
+      color: #b5bac1;
+    }
+
+    .discord-name {
+      font-size: 15px;
       font-weight: 700;
+    }
+
+    .discord-handle {
+      font-size: 12px;
+      color: #dbdee1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .info-card {
+      padding: 18px 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e6e6eb;
+    }
+
+    .info-card h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
       margin-bottom: 10px;
     }
 
-    .side-card p + p {
+    .info-card p + p {
       margin-top: 10px;
     }
 
-    .side-card ul {
-      padding-left: 18px;
+    /* Center profile area */
+    .center-profile {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+    }
+
+    .center-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .center-name {
+      font-size: 32px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(24, 24, 28, 0.86);
+      font-size: 12px;
+      color: #f2f2f5;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-discord {
+      background: #5865f2;
+    }
+
+    .btn-dark {
+      background: rgba(24, 24, 28, 0.9);
+    }
+
+    /* Right card */
+    .right-card {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      width: 240px;
+      padding: 18px 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e6e6eb;
+    }
+
+    .right-card h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .right-card ul {
+      padding-left: 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .center-profile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      z-index: 2;
-    }
-
-    .avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .center-profile h1 {
-      font-size: 32px;
-      font-weight: 700;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-    }
-
-    .tagline {
-      font-size: 15px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(35, 36, 44, 0.72);
-      backdrop-filter: blur(4px);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .copy-handle {
-      border: none;
-      background: rgba(35, 36, 44, 0.78);
-      color: #ffffff;
-      font-size: 12px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      backdrop-filter: blur(4px);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .copy-handle:hover {
-      background: rgba(88, 101, 242, 0.9);
-      transform: translateY(-1px);
-    }
-
-    .button-row {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .cta-button,
-    .secondary-button {
-      padding: 11px 22px;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .cta-button {
-      background: #5865f2;
-    }
-
-    .cta-button:hover {
-      background: #4752c4;
-      transform: translateY(-2px);
-    }
-
-    .secondary-button {
-      background: rgba(35, 36, 44, 0.85);
-      backdrop-filter: blur(6px);
-    }
-
-    .secondary-button:hover {
-      background: rgba(55, 57, 70, 0.95);
-      transform: translateY(-2px);
-    }
-
+    /* Bottom-left flag + music button */
     .bottom-left {
       position: fixed;
-      left: 24px;
-      bottom: 24px;
+      bottom: 16px;
+      left: 16px;
       display: flex;
       align-items: flex-end;
-      gap: 10px;
-      z-index: 5;
+      gap: 12px;
     }
 
-    .flag-button {
+    .flag-img {
+      width: 96px;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .music-btn {
       border: none;
-      background: transparent;
-      padding: 0;
       cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .flag-button:hover {
-      transform: scale(1.04);
-    }
-
-    .corner-flag {
-      display: block;
-      width: 110px;
-      border-radius: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    }
-
-    .music-toggle {
-      border: none;
-      background: rgba(35, 36, 44, 0.85);
-      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(24, 24, 28, 0.9);
       color: #ffffff;
       font-size: 12px;
       font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: background 0.15s ease;
     }
 
-    .music-toggle:hover {
-      background: rgba(88, 101, 242, 0.9);
-    }
-
-    .friend-card {
+    /* Bottom-right badge */
+    .bottom-right {
       position: fixed;
-      right: 24px;
-      bottom: 24px;
+      bottom: 16px;
+      right: 16px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      background: rgba(35, 36, 44, 0.85);
-      backdrop-filter: blur(6px);
-      border-radius: 12px;
-      color: #ffffff;
-      text-decoration: none;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, background 0.15s ease;
-      z-index: 10;
-    }
-
-    .friend-card:hover {
-      transform: translateY(-2px);
-      background: rgba(88, 101, 242, 0.9);
-    }
-
-    .friend-avatar-wrap {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
-
-    .friend-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .status-dot {
-      position: absolute;
-      right: -1px;
-      bottom: -1px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #747f8d;
-      border: 2px solid #23242c;
-    }
-
-    .status-dot.online {
-      background: #23a55a;
-    }
-
-    .status-dot.idle {
-      background: #f0b232;
-    }
-
-    .status-dot.dnd {
-      background: #f23f43;
-    }
-
-    .friend-info {
-      display: flex;
-      flex-direction: column;
+      gap: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
       line-height: 1.25;
     }
 
-    .friend-label {
-      font-size: 11px;
-      opacity: 0.75;
-    }
-
-    .friend-name {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .friend-handle {
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 16, 22, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 30;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(35, 36, 44, 0.94);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-      line-height: 1.55;
-      font-size: 14px;
-      position: relative;
-    }
-
-    .modal-card h2 {
-      font-size: 18px;
-      margin-bottom: 10px;
-      padding-right: 28px;
-    }
-
-    .modal-card p + p {
-      margin-top: 10px;
-    }
-
-    .modal-flag {
-      width: 100%;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      width: 28px;
-      height: 28px;
+    .bottom-right img {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
+      object-fit: cover;
     }
 
-    .modal-close:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
+    /* Stack cleanly on small screens */
     @media (max-width: 900px) {
-      body {
-        flex-direction: column;
-        justify-content: flex-start;
-        gap: 20px;
-        padding-bottom: 110px;
+      .left-stack,
+      .right-card,
+      .bottom-left,
+      .bottom-right {
+        position: static;
+        transform: none;
+        width: auto;
+        margin: 14px;
       }
 
-      .side-card,
-      .side-card--right {
-        width: 100%;
-        max-width: 420px;
+      .center-profile {
+        min-height: auto;
+        padding: 32px 16px;
       }
     }
   </style>
 </head>
 <body>
-  <aside class="side-card">
-    <h2>Transfeminine</h2>
-    <p>
-      Transfeminine (often shortened to transfem) describes people assigned
-      male at birth whose gender identity is feminine, in whole or in part.
-    </p>
-    <p>
-      It includes binary trans women as well as non-binary people who lean
-      toward femininity, and each person defines their own expression, style,
-      and pronouns.
-    </p>
-  </aside>
+  <div class="left-stack">
+    <a
+      class="card discord-badge"
+      href="https://discord.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="avatar.png" alt="Poppy Discord avatar" class="discord-avatar" />
+      <div class="discord-text">
+        <span class="discord-label">Discord</span>
+        <span class="discord-name">Poppy</span>
+        <span class="discord-handle">@brokenpoppy</span>
+      </div>
+    </a>
+
+    <section class="card info-card">
+      <h2>Transfeminine</h2>
+      <p>
+        Transfeminine (often shortened to transfem) describes people assigned
+        male at birth whose gender identity is feminine, in whole or in part.
+      </p>
+      <p>
+        It includes binary trans women as well as non-binary people who lean
+        toward femininity, and each person defines their own expression, style,
+        and pronouns.
+      </p>
+    </section>
+  </div>
 
   <main class="center-profile">
-    <img src="logo.png" alt="Poppy avatar" class="avatar" />
-    <h1>Poppy</h1>
-    <p class="tagline">Just a Doll</p>
-    <button
-      type="button"
-      class="copy-handle"
-      id="copyHandleBtn"
-      data-handle="brokenpoppy"
-    >
-      @brokenpoppy
-    </button>
+    <img src="avatar.png" alt="Poppy" class="center-avatar" />
+    <h1 class="center-name">Poppy</h1>
+    <span class="pill">Just a Doll</span>
+    <span class="pill">@brokenpoppy</span>
     <div class="button-row">
-      <a
-        class="cta-button"
-        href="https://discord.gg/rgx9MfHYS"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Join our Country
-      </a>
-      <button type="button" class="secondary-button" id="openLoreBtn">
-        Zephyra Lore
-      </button>
+      <a class="btn btn-discord" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
+      <a class="btn btn-dark" href="https://discord.gg/rgx9MfHYS">Zephyra Lore</a>
     </div>
   </main>
 
-  <aside class="side-card side-card--right">
+  <aside class="card right-card">
     <h2>About my Country</h2>
     <ul>
       <li>Name-Zephyra.</li>
@@ -407,39 +308,33 @@
   </aside>
 
   <div class="bottom-left">
-    <button
-      type="button"
-      class="flag-button"
-      id="openFlagBtn"
-      aria-label="Preview Zephyra flag"
-    >
-      <img src="flag.png" alt="Zephyra flag" class="corner-flag" />
-    </button>
-    <button type="button" class="music-toggle" id="musicToggleBtn">
-      Play Music
-    </button>
-    <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+    <img src="logo.png" alt="Zephyra flag" class="flag-img" />
+    <button class="music-btn" id="musicToggle" type="button">Play Music</button>
+    <audio id="bgMusic" src="music.mp3" loop></audio>
   </div>
 
-  <a
-    class="friend-card"
-    id="alysiaCard"
-    href="https://discord.com"
-    data-discord-id="1518284074618196082"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <div class="friend-avatar-wrap">
-      <img src="friend.png" alt="Alysia avatar" class="friend-avatar" />
-      <span class="status-dot" id="alysiaStatus" title="Offline"></span>
+  <div class="card bottom-right">
+    <img src="queen.png" alt="Alysia" />
+    <div>
+      <div style="font-size: 10px; color: #b5bac1;">Queen of Country</div>
+      <div style="font-weight: 700;">Alysia</div>
+      <div style="font-size: 11px; color: #dbdee1;">alysia.celeste</div>
     </div>
-    <div class="friend-info">
-      <span class="friend-label">Queen of Country</span>
-      <span class="friend-name">Alysia</span>
-      <span class="friend-handle">alysia.celeste</span>
-    </div>
-  </a>
+  </div>
 
-  <div class="modal-backdrop" id="loreModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loreTitle">
-      <button type="button" class="modal-close" data-close="loreModal" aria-label="Close">×</button>
+  <script>
+    const musicToggle = document.getElementById("musicToggle");
+    const bgMusic = document.getElementById("bgMusic");
+
+    musicToggle.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.textContent = "Pause Music";
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = "Play Music";
+      }
+    });
+  </script>
+</body>
+</html>
