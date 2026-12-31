@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poppy</title>
+  <title>Poppy — Zephyra</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,150 +13,174 @@
 
     body {
       min-height: 100vh;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: #f4f6fb;
-      background:
-        linear-gradient(rgba(38, 48, 62, 0.35), rgba(38, 48, 62, 0.35)),
-        url("bg.jpg") center / cover no-repeat fixed;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #ffffff;
+      background: url("bg.jpg") center / cover no-repeat fixed;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      padding: 32px;
       position: relative;
-      padding: 24px;
+      overflow-x: hidden;
     }
 
-    .info-box {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
+    .side-card {
       width: 280px;
-      background: rgba(24, 31, 43, 0.78);
-      border: 1px solid rgba(245, 169, 184, 0.45);
+      padding: 20px;
+      background: rgba(35, 36, 44, 0.85);
+      backdrop-filter: blur(6px);
       border-radius: 12px;
-      padding: 18px 20px;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       line-height: 1.5;
-      font-size: 0.92rem;
+      font-size: 14px;
+      z-index: 2;
     }
 
-    .info-box.left {
-      left: 28px;
-      border-left: 4px solid #5bcefa;
+    .side-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    .info-box.right {
-      right: 28px;
-      border-right: 4px solid #f5a9b8;
+    .side-card p + p {
+      margin-top: 10px;
     }
 
-    .info-box h2 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-      color: #f5a9b8;
-    }
-
-    .info-box p + p,
-    .info-box ul li + li {
-      margin-top: 8px;
-    }
-
-    .info-box ul {
+    .side-card ul {
       padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .profile {
-      text-align: center;
+    .center-profile {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      text-align: center;
+      gap: 12px;
+      z-index: 2;
     }
 
     .avatar {
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #5865f2;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
 
-    .profile h1 {
-      font-size: 2rem;
+    .center-profile h1 {
+      font-size: 32px;
       font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
-    .bio {
-      font-size: 1rem;
-      opacity: 0.92;
+    .tagline {
+      font-size: 16px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
     }
 
-    .btn {
+    .cta-button {
       margin-top: 6px;
-      display: inline-block;
+      padding: 12px 24px;
       background: #5865f2;
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      padding: 11px 22px;
+      font-size: 15px;
       border-radius: 8px;
-      transition: background 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .btn:hover {
+    .cta-button:hover {
       background: #4752c4;
-    }
-
-    .corner-flag-link {
-      position: fixed;
-      left: 28px;
-      bottom: 24px;
-      display: inline-block;
-      line-height: 0;
-      border-radius: 8px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .corner-flag-link:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
     }
 
     .corner-flag {
-      display: block;
-      width: 132px;
-      height: 88px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      width: 110px;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      z-index: 5;
     }
 
-    @media (max-width: 960px) {
+    .friend-card {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(35, 36, 44, 0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+      z-index: 10;
+    }
+
+    .friend-card:hover {
+      transform: translateY(-2px);
+      background: rgba(88, 101, 242, 0.9);
+    }
+
+    .friend-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .friend-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .friend-label {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .friend-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .friend-handle {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 900px) {
       body {
         flex-direction: column;
+        justify-content: flex-start;
         gap: 20px;
+        padding-bottom: 100px;
       }
 
-      .info-box,
-      .corner-flag-link {
-        position: static;
-        transform: none;
-      }
-
-      .info-box {
+      .side-card {
         width: 100%;
-        max-width: 360px;
+        max-width: 420px;
       }
     }
   </style>
 </head>
 <body>
-  <aside class="info-box left">
+  <aside class="side-card">
     <h2>Transfeminine</h2>
     <p>
-      <strong>Transfeminine</strong> (often shortened to <strong>transfem</strong>)
-      describes people assigned male at birth whose gender identity is
-      feminine, in whole or in part.
+      Transfeminine (often shortened to transfem) describes people assigned
+      male at birth whose gender identity is feminine, in whole or in part.
     </p>
     <p>
       It includes binary trans women as well as non-binary people who lean
@@ -165,30 +189,43 @@
     </p>
   </aside>
 
-  <main class="profile">
-    <img class="avatar" src="logo.png" alt="Poppy avatar" />
+  <main class="center-profile">
+    <img src="logo.png" alt="Poppy avatar" class="avatar" />
     <h1>Poppy</h1>
-    <p class="bio">Just a Doll</p>
-    <a class="btn" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
+    <p class="tagline">Just a Doll</p>
+    <a
+      class="cta-button"
+      href="https://discord.gg/rgx9MfHYS"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Join our Country
+    </a>
   </main>
 
-  <aside class="info-box right">
-    <h2>About My Country</h2>
+  <aside class="side-card">
+    <h2>About my Country</h2>
     <ul>
-      <li>My country name is Zephyra.</li>
-      <li>Queen of the Country is lady alysia.celeste.</li>
-      <li>Our capital city is yet to be decied</li>
+      <li>Name-Zephyra.</li>
+      <li>Our capital city is to be decided.</li>
+      <li>Queen of Our Kingdom is alysia.celeste.</li>
     </ul>
   </aside>
 
+  <img src="flag.png" alt="Zephyra flag" class="corner-flag" />
+
   <a
-    class="corner-flag-link"
-    href="https://discord.gg/rgx9MfHYS"
+    class="friend-card"
+    href="https://discord.com"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Join our Country"
   >
-    <img class="corner-flag" src="flag.png" alt="Country flag" />
+    <img src="friend.png" alt="Friend avatar" class="friend-avatar" />
+    <div class="friend-info">
+      <span class="friend-label">Friend on Discord</span>
+      <span class="friend-name">Alysia</span>
+      <span class="friend-handle">alysia.celeste</span>
+    </div>
   </a>
 </body>
 </html>
