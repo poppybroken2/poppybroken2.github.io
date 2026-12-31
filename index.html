@@ -27,18 +27,26 @@
 
     .info-box {
       position: fixed;
-      left: 28px;
       top: 50%;
       transform: translateY(-50%);
-      width: 900px;
+      width: 280px;
       background: rgba(24, 31, 43, 0.78);
       border: 1px solid rgba(245, 169, 184, 0.45);
-      border-left: 4px solid #5bcefa;
       border-radius: 12px;
       padding: 18px 20px;
       backdrop-filter: blur(8px);
       line-height: 1.5;
       font-size: 0.92rem;
+    }
+
+    .info-box.left {
+      left: 28px;
+      border-left: 4px solid #5bcefa;
+    }
+
+    .info-box.right {
+      right: 28px;
+      border-right: 4px solid #f5a9b8;
     }
 
     .info-box h2 {
@@ -47,8 +55,13 @@
       color: #f5a9b8;
     }
 
-    .info-box p + p {
+    .info-box p + p,
+    .info-box ul li + li {
       margin-top: 8px;
+    }
+
+    .info-box ul {
+      padding-left: 18px;
     }
 
     .profile {
@@ -93,10 +106,10 @@
       background: #4752c4;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       body {
         flex-direction: column;
-        gap: 24px;
+        gap: 20px;
       }
 
       .info-box {
@@ -109,7 +122,7 @@
   </style>
 </head>
 <body>
-  
+  <aside class="info-box left">
     <h2>Transfeminine</h2>
     <p>
       <strong>Transfeminine</strong> (often shortened to <strong>transfem</strong>)
@@ -127,7 +140,16 @@
     <img class="avatar" src="logo.png" alt="Poppy avatar" />
     <h1>Poppy</h1>
     <p class="bio">Just a Doll</p>
-    <a class="btn" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
+    <a class="btn" href="CHANGE_THIS_LINK">Join our Country</a>
   </main>
+
+  <aside class="info-box right">
+    <h2>Random Facts</h2>
+    <ul>
+      <li>Octopuses have three hearts and blue copper-based blood.</li>
+      <li>A day on Venus is longer than a full year on Venus.</li>
+      <li>Bananas are botanically berries, while strawberries are not.</li>
+    </ul>
+  </aside>
 </body>
 </html>
