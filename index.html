@@ -178,12 +178,19 @@
       background: rgba(24, 24, 28, 0.9);
     }
 
-    video-card {
+    /* Right column: Top-right video card stacked above About my Country */
+    .right-stack {
       position: fixed;
       top: 20px;
       right: 20px;
       z-index: 20;
       width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video-card {
       padding: 10px;
     }
 
@@ -196,14 +203,8 @@
       display: block;
       background: #000000;
     }
-    
-    /* Right card */
+
     .right-card {
-      position: fixed;
-      top: 50%;
-      right: 20px;
-      transform: translateY(-50%);
-      width: 240px;
       padding: 18px 16px;
       font-size: 13px;
       line-height: 1.45;
@@ -229,6 +230,7 @@
       position: fixed;
       bottom: 16px;
       left: 16px;
+      z-index: 20;
       display: flex;
       align-items: flex-end;
       gap: 12px;
@@ -256,6 +258,7 @@
       position: fixed;
       bottom: 16px;
       right: 16px;
+      z-index: 20;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -274,12 +277,10 @@
     /* Stack cleanly on small screens */
     @media (max-width: 900px) {
       .left-stack,
-      .video-card,
-      .right-card,
+      .right-stack,
       .bottom-left,
       .bottom-right {
         position: static;
-        transform: none;
         width: auto;
         margin: 14px;
       }
@@ -316,7 +317,7 @@
       <div class="pronouns-icon" aria-hidden="true">/</div>
       <div class="card-text">
         <span class="card-label">Pronouns.page</span>
-        <span class="card-name">She/her</span>
+        <span class="card-name">she/her</span>
         <span class="card-handle">@brokenpoppy</span>
       </div>
     </a>
@@ -341,26 +342,28 @@
     <span class="pill">Just a Doll</span>
     <span class="pill">@brokenpoppy</span>
     <div class="button-row">
-      <a class="btn btn-discord" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
-      <a class="btn btn-dark" href="https://discord.gg/rgx9MfHYS">Zephyra Lore</a>
+      <a class="btn btn-discord" href="CHANGE_THIS_INVITE_LINK">Join our Country</a>
+      <a class="btn btn-dark" href="CHANGE_THIS_LORE_LINK">Zephyra Lore</a>
     </div>
   </main>
 
-  <div class="card video-card">
-    <video controls preload="metadata" poster="avatar.png">
-      <source src="video.mp4" type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
+  <div class="right-stack">
+    <div class="card video-card">
+      <video controls playsinline preload="metadata" poster="avatar.png">
+        <source src="video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <aside class="card right-card">
+      <h2>About my Country</h2>
+      <ul>
+        <li>Name-Zephyra.</li>
+        <li>Our capital city is to be decided.</li>
+        <li>Queen of Our Kingdom is alysia.celeste.</li>
+      </ul>
+    </aside>
   </div>
-  
-  <aside class="card right-card">
-    <h2>About my Country</h2>
-    <ul>
-      <li>Name-Zephyra.</li>
-      <li>Our capital city is to be decided.</li>
-      <li>Queen of Our Kingdom is alysia.celeste.</li>
-    </ul>
-  </aside>
 
   <div class="bottom-left">
     <img src="flag.png" alt="Zephyra flag" class="flag-img" />
