@@ -13,125 +13,121 @@
 
     body {
       min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #f4f6fb;
       background:
-        linear-gradient(rgba(22, 26, 38, 0.45), rgba(22, 26, 38, 0.45)),
+        linear-gradient(rgba(38, 48, 62, 0.35), rgba(38, 48, 62, 0.35)),
         url("bg.jpg") center / cover no-repeat fixed;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
       position: relative;
+      padding: 24px;
+    }
+
+    .info-box {
+      position: fixed;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 290px;
+      background: rgba(24, 31, 43, 0.78);
+      border: 1px solid rgba(245, 169, 184, 0.45);
+      border-left: 4px solid #5bcefa;
+      border-radius: 12px;
+      padding: 18px 20px;
+      backdrop-filter: blur(8px);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .info-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #f5a9b8;
+    }
+
+    .info-box p + p {
+      margin-top: 8px;
     }
 
     .profile {
       text-align: center;
-      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
     .avatar {
-      width: 112px;
-      height: 112px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #5865f2;
-      margin-bottom: 18px;
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .profile h1 {
       font-size: 2rem;
       font-weight: 700;
-      margin-bottom: 10px;
     }
 
-    .profile p {
+    .bio {
       font-size: 1rem;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 22px;
+      opacity: 0.92;
     }
 
     .btn {
+      margin-top: 6px;
       display: inline-block;
-      background-color: #5865f2;
+      background: #5865f2;
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: 8px;
-      transition: background-color 0.2s ease;
+      transition: background 0.15s ease;
     }
 
     .btn:hover {
-      background-color: #4752c4;
+      background: #4752c4;
     }
 
-    .info-card {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      width: 290px;
-      background: rgba(34, 38, 52, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: left;
-    }
-
-    .info-card h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .info-card ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .info-card li {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       body {
         flex-direction: column;
         gap: 24px;
       }
 
-      .info-card {
+      .info-box {
         position: static;
+        transform: none;
         width: 100%;
-        max-width: 340px;
+        max-width: 360px;
       }
     }
   </style>
 </head>
 <body>
+  
+    <h2>Transfeminine</h2>
+    <p>
+      <strong>Transfeminine</strong> (often shortened to <strong>transfem</strong>)
+      describes people assigned male at birth whose gender identity is
+      feminine, in whole or in part.
+    </p>
+    <p>
+      It includes binary trans women as well as non-binary people who lean
+      toward femininity, and each person defines their own expression, style,
+      and pronouns.
+    </p>
+  </aside>
+
   <main class="profile">
     <img class="avatar" src="logo.png" alt="Poppy avatar" />
     <h1>Poppy</h1>
-    <p>Just a Doll</p>
+    <p class="bio">Just a Doll</p>
     <a class="btn" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
   </main>
-
-  <aside class="info-card" aria-label="About Transfeminine">
-    <h2>About Transfeminine</h2>
-    <ul>
-      <li>Assigned male at birth (AMAB) with a feminine gender identity or expression</li>
-      <li>Includes trans women and feminine-aligned non-binary people</li>
-      <li>Identity is distinct from pronouns, transition choices, and sexual orientation</li>
-    </ul>
-  </aside>
 </body>
 </html>
