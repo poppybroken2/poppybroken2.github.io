@@ -106,15 +106,44 @@
       background: #4752c4;
     }
 
+    .corner-flag-link {
+      position: fixed;
+      left: 28px;
+      bottom: 24px;
+      display: inline-block;
+      line-height: 0;
+      border-radius: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .corner-flag-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .corner-flag {
+      display: block;
+      width: 132px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
     @media (max-width: 960px) {
       body {
         flex-direction: column;
         gap: 20px;
       }
 
-      .info-box {
+      .info-box,
+      .corner-flag-link {
         position: static;
         transform: none;
+      }
+
+      .info-box {
         width: 100%;
         max-width: 360px;
       }
@@ -140,7 +169,7 @@
     <img class="avatar" src="logo.png" alt="Poppy avatar" />
     <h1>Poppy</h1>
     <p class="bio">Just a Doll</p>
-    <a class="btn" href="CHANGE_THIS_LINK">Join our Country</a>
+    <a class="btn" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
   </main>
 
   <aside class="info-box right">
@@ -151,5 +180,15 @@
       <li>Bananas are botanically berries, while strawberries are not.</li>
     </ul>
   </aside>
+
+  <a
+    class="corner-flag-link"
+    href="https://discord.gg/rgx9MfHYS"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Join our Country"
+  >
+    <img class="corner-flag" src="flag.png" alt="Country flag" />
+  </a>
 </body>
 </html>
