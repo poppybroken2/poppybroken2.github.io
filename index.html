@@ -228,15 +228,19 @@
         gap: 8px;
       }
 
-      /* Fills the remaining vertical space in the right column */
-      .corner-banner {
-        width: 100%;
-        flex: 1;
-        min-height: 0;
-        object-fit: cover;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      }
+ /* Fills the remaining vertical space while showing the full photo */
+.corner-banner {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+  background: rgba(24, 24, 28, 0.86);
+  backdrop-filter: blur(6px);
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
 
       /* Bottom-left flag + music button */
       .bottom-left {
