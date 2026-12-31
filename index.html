@@ -1,430 +1,409 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poppy</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
-      background: url("bg.jpg") center / cover no-repeat fixed;
-      overflow-x: hidden;
-    }
-
-    .card {
-      background: rgba(24, 24, 28, 0.86);
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(6px);
-    }
-
-    /* Left column: Discord card, Pronouns.page link, then info card */
-    .left-stack {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 20;
-      width: 240px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .link-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      color: #ffffff;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      background: rgba(34, 34, 40, 0.94);
-    }
-
-    .discord-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .pronouns-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #c71585;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    .card-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-      min-width: 0;
-    }
-
-    .card-label {
-      font-size: 11px;
-      color: #b5bac1;
-    }
-
-    .card-name {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .card-handle {
-      font-size: 12px;
-      color: #dbdee1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .info-card {
-      padding: 18px 16px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #e6e6eb;
-    }
-
-    .info-card h2 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .info-card p + p {
-      margin-top: 10px;
-    }
-
-    /* Center profile area */
-    .center-profile {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 10px;
-    }
-
-    .center-avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .center-name {
-      font-size: 32px;
-      font-weight: 800;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(24, 24, 28, 0.86);
-      font-size: 12px;
-      color: #f2f2f5;
-    }
-
-    .button-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .btn-discord {
-      background: #5865f2;
-    }
-
-    .btn-dark {
-      background: rgba(24, 24, 28, 0.9);
-    }
-
-    /* Right column: Top-right video card stacked above About my Country */
-    .right-stack {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 20;
-      width: 240px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .video-card {
-      padding: 10px;
-    }
-
-    .video-card video,
-    .video-card iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 10px;
-      display: block;
-      background: #000000;
-    }
-
-    .right-card {
-      padding: 18px 16px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #e6e6eb;
-    }
-
-    .right-card h2 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .right-card ul {
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* Bottom-left flag + music button */
-    .bottom-left {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      z-index: 20;
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-    }
-
-    .flag-img {
-      width: 96px;
-      height: auto;
-      border-radius: 4px;
-    }
-
-    .music-btn {
-      border: none;
-      cursor: pointer;
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: rgba(24, 24, 28, 0.9);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Bottom-right badge */
-    .bottom-right {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      line-height: 1.25;
-    }
-
-    .bottom-right img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .corner-banner {
-  position: fixed;
-  right: 20px;
-  bottom: 88px;
-  width: 260px;
-  max-width: 42vw;
-  height: auto;
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  z-index: 10;
-}
-
-@media (max-width: 700px) {
-  .corner-banner {
-    position: static;
-    display: block;
-    width: calc(100% - 32px);
-    max-width: 360px;
-    margin: 16px auto;
-  }
-}
-    
-    /* Stack cleanly on small screens */
-    @media (max-width: 900px) {
-      .left-stack,
-      .right-stack,
-      .bottom-left,
-      .bottom-right {
-        position: static;
-        width: auto;
-        margin: 14px;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poppy</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
 
+      body {
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: #ffffff;
+        background: url("bg.jpg") center / cover no-repeat fixed;
+        overflow-x: hidden;
+      }
+
+      .card {
+        background: rgba(24, 24, 28, 0.86);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(6px);
+      }
+
+      /* Left column: Discord card, Pronouns.page link, then info card */
+      .left-stack {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 20;
+        width: 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .link-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        color: #ffffff;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+
+      .link-card:hover {
+        transform: translateY(-2px);
+        background: rgba(34, 34, 40, 0.94);
+      }
+
+      .discord-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .pronouns-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #c71585;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      .card-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        min-width: 0;
+      }
+
+      .card-label {
+        font-size: 11px;
+        color: #b5bac1;
+      }
+
+      .card-name {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .card-handle {
+        font-size: 12px;
+        color: #dbdee1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .info-card {
+        padding: 18px 16px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #e6e6eb;
+      }
+
+      .info-card h2 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+
+      .info-card p + p {
+        margin-top: 10px;
+      }
+
+      /* Center profile area */
       .center-profile {
-        min-height: auto;
-        padding: 32px 16px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        gap: 10px;
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="left-stack">
-    <a
-      class="card link-card"
-      href="https://discord.com"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <img src="logo.png" alt="Poppy Discord avatar" class="discord-avatar" />
-      <div class="card-text">
-        <span class="card-label">Discord</span>
-        <span class="card-name">Poppy</span>
-        <span class="card-handle">@brokenpoppy</span>
-      </div>
-    </a>
 
-    <a
-      class="card link-card"
-      href="https://pronouns.page"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <div class="pronouns-icon" aria-hidden="true">/</div>
-      <div class="card-text">
-        <span class="card-label">Pronouns.page</span>
-        <span class="card-name">she/her</span>
-        <span class="card-handle">@brokenpoppy</span>
-      </div>
-    </a>
-
-    <section class="card info-card">
-      <h2>Transfeminine</h2>
-      <p>
-        Transfeminine (often shortened to transfem) describes people assigned
-        male at birth whose gender identity is feminine, in whole or in part.
-      </p>
-      <p>
-        It includes binary trans women as well as non-binary people who lean
-        toward femininity, and each person defines their own expression, style,
-        and pronouns.
-      </p>
-    </section>
-  </div>
-
-  <main class="center-profile">
-    <img src="logo.png" alt="Poppy" class="center-avatar" />
-    <h1 class="center-name">Poppy</h1>
-    <span class="pill">Just a Doll</span>
-    <span class="pill">@brokenpoppy</span>
-    <div class="button-row">
-      <a class="btn btn-discord" href="CHANGE_THIS_INVITE_LINK">Join our Country</a>
-      <a class="btn btn-dark" href="CHANGE_THIS_LORE_LINK">Zephyra Lore</a>
-    </div>
-  </main>
-
-  <div class="right-stack">
-    <div class="card video-card">
-      <video controls playsinline preload="metadata" poster="avatar.png">
-        <source src="video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-    </div>
-
-    <aside class="card right-card">
-      <h2>About my Country</h2>
-      <ul>
-        <li>Name-Zephyra.</li>
-        <li>Our capital city is to be decided.</li>
-        <li>Queen of Our Kingdom is alysia.celeste.</li>
-      </ul>
-    </aside>
-  </div>
-
-  <div class="bottom-left">
-    <img src="flag.png" alt="Zephyra flag" class="flag-img" />
-    <button class="music-btn" id="musicToggle" type="button">Play Music</button>
-    <audio id="bgMusic" src="music.mp3" loop></audio>
-  </div>
-
-  <div class="card bottom-right">
-    <img src="friend.png" alt="Alysia" />
-    <div>
-      <div style="font-size: 10px; color: #b5bac1;">Queen of Country</div>
-      <div style="font-weight: 700;">Alysia</div>
-      <div style="font-size: 11px; color: #dbdee1;">alysia.celeste</div>
-    </div>
-  </div>
-
-  <img
-  src="banner.png"
-  alt="Illustration with quote: I'm not lifting to fit anyone else's mold—I'm sculpting a body that feels like home."
-  class="corner-banner"
->
-  <div style="width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
-  <img src="banner.jpg" alt="Photo" style="width: 100%; height: auto; display: block; object-fit: cover;">
-</div>
-
-
-  <script>
-    const musicToggle = document.getElementById("musicToggle");
-    const bgMusic = document.getElementById("bgMusic");
-
-    musicToggle.addEventListener("click", () => {
-      if (bgMusic.paused) {
-        bgMusic.play();
-        musicToggle.textContent = "Pause Music";
-      } else {
-        bgMusic.pause();
-        musicToggle.textContent = "Play Music";
+      .center-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
       }
-    });
-  </script>
-</body>
-</html>
+
+      .center-name {
+        font-size: 32px;
+        font-weight: 800;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(24, 24, 28, 0.86);
+        font-size: 12px;
+        color: #f2f2f5;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .btn-discord {
+        background: #5865f2;
+      }
+
+      .btn-dark {
+        background: rgba(24, 24, 28, 0.9);
+      }
+
+      /* Right column: Top-right video card, About my Country, and Banner filling remaining space */
+      .right-stack {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        bottom: 84px; /* Leaves room for the bottom-right Alysia badge */
+        z-index: 20;
+        width: 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .video-card {
+        padding: 10px;
+        flex-shrink: 0;
+      }
+
+      .video-card video,
+      .video-card iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 10px;
+        display: block;
+        background: #000000;
+      }
+
+      .right-card {
+        padding: 18px 16px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #e6e6eb;
+        flex-shrink: 0;
+      }
+
+      .right-card h2 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+
+      .right-card ul {
+        padding-left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* Fills the remaining vertical space in the right column */
+      .corner-banner {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Bottom-left flag + music button */
+      .bottom-left {
+        position: fixed;
+        bottom: 16px;
+        left: 16px;
+        z-index: 20;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .flag-img {
+        width: 96px;
+        height: auto;
+        border-radius: 4px;
+      }
+
+      .music-btn {
+        border: none;
+        cursor: pointer;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: rgba(24, 24, 28, 0.9);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Bottom-right badge */
+      .bottom-right {
+        position: fixed;
+        bottom: 16px;
+        right: 20px;
+        width: 240px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        font-size: 12px;
+        line-height: 1.25;
+      }
+
+      .bottom-right img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      /* Stack cleanly on small screens */
+      @media (max-width: 900px) {
+        .left-stack,
+        .right-stack,
+        .bottom-left,
+        .bottom-right {
+          position: static;
+          width: auto;
+          margin: 14px;
+        }
+
+        .center-profile {
+          min-height: auto;
+          padding: 32px 16px;
+        }
+
+        .corner-banner {
+          flex: none;
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left-stack">
+      <a
+        class="card link-card"
+        href="https://discord.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img src="logo.png" alt="Poppy Discord avatar" class="discord-avatar" />
+        <div class="card-text">
+          <span class="card-label">Discord</span>
+          <span class="card-name">Poppy</span>
+          <span class="card-handle">@brokenpoppy</span>
+        </div>
+      </a>
+
+      <a
+        class="card link-card"
+        href="https://pronouns.page"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="pronouns-icon" aria-hidden="true">/</div>
+        <div class="card-text">
+          <span class="card-label">Pronouns.page</span>
+          <span class="card-name">she/her</span>
+          <span class="card-handle">@brokenpoppy</span>
+        </div>
+      </a>
+
+      <section class="card info-card">
+        <h2>Transfeminine</h2>
+        <p>
+          Transfeminine (often shortened to transfem) describes people assigned
+          male at birth whose gender identity is feminine, in whole or in part.
+        </p>
+        <p>
+          It includes binary trans women as well as non-binary people who lean
+          toward femininity, and each person defines their own expression, style,
+          and pronouns.
+        </p>
+      </section>
+    </div>
+
+    <main class="center-profile">
+      <img src="logo.png" alt="Poppy" class="center-avatar" />
+      <h1 class="center-name">Poppy</h1>
+      <span class="pill">Just a Doll</span>
+      <span class="pill">@brokenpoppy</span>
+
+      <div class="button-row">
+        <a class="btn btn-discord" href="CHANGE_THIS_INVITE_LINK">Join our Country</a>
+        <a class="btn btn-dark" href="CHANGE_THIS_LORE_LINK">Zephyra Lore</a>
+      </div>
+    </main>
+
+    <div class="right-stack">
+      <div class="card video-card">
+        <video controls playsinline preload="metadata" poster="avatar.png">
+          <source src="video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <aside class="card right-card">
+        <h2>About my Country</h2>
+        <ul>
+          <li>Name-Zephyra.</li>
+          <li>Our capital city is to be decided.</li>
+          <li>Queen of Our Kingdom is alysia.celeste.</li>
+        </ul>
+      </aside>
+
+      <img
+        src="banner.png"
+        alt="Illustration with quote: I'm not lifting to fit anyone else's mold—I'm sculpting a body that feels like home."
+        class="corner-banner"
+      />
+    </div>
+
+    <div class="bottom-left">
+      <img src="flag.png" alt="Zephyra flag" class="flag-img" />
+      <button class="music-btn" id="musicToggle" type="button">Play Music</button>
+      <audio id="bgMusic" src="music.mp3" loop></audio>
+    </div>
+
+    <div class="card bottom-right">
+      <img src="friend.png" alt="Alysia" />
+      <div>
+        <div style="font-size: 10px; color: #b5bac1;">Queen of Country</div>
+        <div style="font-weight: 700;">Alysia</div>
+        <div style="font-size: 11px; color: #dbdee1;">alysia.celeste</div>
+      </div>
+    </div>
+
+  
