@@ -1,52 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PoppyBroken</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poppy</title>
   <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background:
-        linear-gradient(rgba(30, 31, 34, 0.72), rgba(30, 31, 34, 0.72)),
-        url("bg.jpg") center / cover no-repeat fixed;
-      color: #f2f3f5;
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #ffffff;
+      background:
+        linear-gradient(rgba(22, 26, 38, 0.45), rgba(22, 26, 38, 0.45)),
+        url("bg.jpg") center / cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
     }
-    main {
-      max-width: 420px;
+
+    .profile {
       text-align: center;
+      max-width: 360px;
     }
-    .logo {
-      width: 96px;
-      height: 96px;
+
+    .avatar {
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #5865f2;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
     }
-    a {
+
+    .profile h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .profile p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 22px;
+    }
+
+    .btn {
       display: inline-block;
-      margin-top: 12px;
-      padding: 10px 20px;
-      border-radius: 8px;
-      background: #5865f2;
-      color: #fff;
+      background-color: #5865f2;
+      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #4752c4;
+    }
+
+    .info-card {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      width: 290px;
+      background: rgba(34, 38, 52, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .info-card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card li {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .info-card {
+        position: static;
+        width: 100%;
+        max-width: 340px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <img class="logo" src="logo.png" alt="Logo" />
+  <main class="profile">
+    <img class="avatar" src="logo.png" alt="Poppy avatar" />
     <h1>Poppy</h1>
     <p>Just a Doll</p>
-    <a href="https://discord.gg/vjpFBCMc9">Join our Country</a>
+    <a class="btn" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
   </main>
+
+  <aside class="info-card" aria-label="About Transfeminine">
+    <h2>About Transfeminine</h2>
+    <ul>
+      <li>Assigned male at birth (AMAB) with a feminine gender identity or expression</li>
+      <li>Includes trans women and feminine-aligned non-binary people</li>
+      <li>Identity is distinct from pronouns, transition choices, and sexual orientation</li>
+    </ul>
+  </aside>
 </body>
 </html>
