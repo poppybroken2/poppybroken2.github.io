@@ -274,6 +274,28 @@
       object-fit: cover;
     }
 
+    .corner-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  width: 260px;
+  max-width: 42vw;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+@media (max-width: 700px) {
+  .corner-banner {
+    position: static;
+    display: block;
+    width: calc(100% - 32px);
+    max-width: 360px;
+    margin: 16px auto;
+  }
+}
+    
     /* Stack cleanly on small screens */
     @media (max-width: 900px) {
       .left-stack,
@@ -379,6 +401,12 @@
       <div style="font-size: 11px; color: #dbdee1;">alysia.celeste</div>
     </div>
   </div>
+
+  <img
+  src="banner.png"
+  alt="Illustration with quote: I'm not lifting to fit anyone else's mold—I'm sculpting a body that feels like home."
+  class="corner-banner"
+>
 
   <script>
     const musicToggle = document.getElementById("musicToggle");
