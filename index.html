@@ -265,9 +265,16 @@
 .card img {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Keeps all text inside the image visible */
+  object-fit: cover;
   object-position: center;
   display: block;
+}
+
+    .card {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
 }
 
 
