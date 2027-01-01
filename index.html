@@ -143,34 +143,14 @@
         gap: 4px;
       }
 
- .top-banner {
-    width: 100%;
-    height: 180px;
-    border-radius: 16px;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-  }
-
-  .top-banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Prevents distortion while filling the stretched width */
-    object-position: center;
-  }
-
-        
-      /* Make it stack normally on mobile screens */
-      @media (max-width: 900px) {
-        .upper-banner {
-          position: static;
-          transform: none;
-          width: 100%;
-          max-width: 520px;
-          margin-bottom: 16px;
-        }
-      }
-
+  .top-banner {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      margin-bottom: 36px;
+    }
      
       .center-profile {
         min-height: 100vh;
@@ -231,6 +211,11 @@
         background: rgba(24, 24, 28, 0.9);
       }
 
+      .center-twitch {
+      width: 240px;
+      margin-top: 14px;
+      text-align: left;
+        
       /* Right column: Top-right video card, About my Country, Alysia badge, and wider bottom banner */
       .right-stack {
         position: fixed;
