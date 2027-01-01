@@ -404,125 +404,113 @@
 
 .friend-handle {
   font-size: 11px;
-  color: #dbdee1;
-}
-
-        .twitch-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: rgba(24, 24, 28, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 16px;
-    padding: 12px 20px;
-    text-decoration: none;
-    color: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    min-width: 220px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-    
+  color: #dbdee1;  
       }
     </style>
   </head>
   <body>
-    <div class="left-stack">
-      <a
-        class="card link-card"
-        href="https://discord.com/users/1581308421788016693"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img src="logo.png" alt="Poppy Discord avatar" class="discord-avatar" />
-        <div class="card-text">
-          <span class="card-label">Discord</span>
-          <span class="card-name">Poppy</span>
-          <span class="card-handle">@brokenpoppy</span>
-        </div>
-      </a>
-
-      <a
-        class="card link-card"
-        href="https://en.pronouns.page/@brokenpoppy"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <div class="pronouns-icon" aria-hidden="true">/</div>
-        <div class="card-text">
-          <span class="card-label">Pronouns.page</span>
-          <span class="card-name">she/her</span>
-          <span class="card-handle">@brokenpoppy</span>
-        </div>
-      </a>
-
-      <section class="card info-card">
-        <h2>Transfeminine</h2>
-        <p>
-          Transfeminine (often shortened to transfem) describes people assigned
-          male at birth whose gender identity is feminine, in whole or in part.
-        </p>
-        <p>
-          It includes binary trans women as well as non-binary people who lean
-          toward femininity, and each person defines their own expression, style,
-          and pronouns.
-        </p>
-      </section>
-     
-      <section class="card info-card">
-        <h2>BYF / DNI</h2>
-        <div class="byf-dni-group">
-          <h3 class="byf-dni-label byf-label">BYF:</h3>
-          <ul>
-            <li>18+ / SFW space</li>
-            <li>Lore &amp; fitness posts</li>
-            <li>Be kind &amp; respectful</li>
-          </ul>
-        </div>
-        <div class="byf-dni-group">
-          <h3 class="byf-dni-label dni-label">DNI:</h3>
-          <ul>
-            <li>Transphobia / hate speech</li>
-            <li>NSFW / creepy DMs</li>
-            <li>Drama &amp; negativity</li>
-          </ul>
-        </div>
-      </section>
-    
-    </div>
-
-    <main class="center-profile">
-      <img src="logo.png" alt="Poppy" class="center-avatar" />
-      <h1 class="center-name">Poppy</h1>
-      <span class="pill">Just a Doll</span>
-      <span class="pill">@brokenpoppy</span>
-
-      <div class="button-row">
-        <a class="btn btn-discord" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
-        <a class="btn btn-dark" href="https://discord.gg/rgx9MfHYS">Zephyra Lore</a>
-      </div>
-    </main>
-
-     <!-- Upper Center Banner -->
-  <img src="1234.png" alt="Be Strong Banner" class="upper-banner">
-
-      <!-- Centered Twitch Card -->
-      <div style="display: flex; justify-content: center; margin-top: 8px; width: 100%;">
-        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 14px; background: rgba(24, 24, 28, 0.86); backdrop-filter: blur(6px); border-radius: 14px; padding: 12px 20px; text-decoration: none; color: #ffffff; min-width: 220px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);">
-          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: #9146FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
-              <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+    <div class="layout">
+    <!-- LEFT COLUMN -->
+    <aside class="left-col">
+      <!-- Discord Card -->
+      <a href="#" class="card social-card">
+        <div class="avatar-wrap">
+          <img src="logo.png" alt="Poppy Discord avatar" />
+          <span class="badge-icon badge-discord" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
             </svg>
+          </span>
+        </div>
+        <div class="social-meta">
+          <div class="platform">Discord</div>
+          <div class="display-name">Poppy</div>
+          <div class="handle">@brokenpoppy</div>
+        </div>
+      </a>
+
+      <!-- Pronouns.page Card -->
+      <a href="https://pronouns.page" target="_blank" class="card social-card">
+        <div class="pronouns-icon">/</div>
+        <div class="social-meta">
+          <div class="platform">Pronouns.page</div>
+          <div class="display-name">she/her</div>
+          <div class="handle">@brokenpoppy</div>
+        </div>
+      </a>
+
+      <!-- Transfeminine Info Card -->
+      <div class="card">
+        <h3>Transfeminine</h3>
+        <p>
+          Transfeminine (often shortened to transfem) describes people assigned male at birth whose gender identity is feminine, in whole or in part.
+        </p>
+        <p>
+          It includes binary trans women as well as non-binary people who lean toward femininity, and each person defines their own expression, style, and pronouns.
+        </p>
+      </div>
+
+      <!-- BYF / DNI Card -->
+      <div class="card">
+        <h3>BYF / DNI</h3>
+        <div class="section-label byf">BYF:</div>
+        <ul>
+          <li>18+ / SFW space</li>
+          <li>Lore &amp; fitness posts</li>
+          <li>Be kind &amp; respectful</li>
+        </ul>
+        <div class="section-label dni">DNI:</div>
+        <ul>
+          <li>Transphobia / hate speech</li>
+          <li>NSFW / creepy DMs</li>
+          <li>Drama &amp; negativity</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- CENTER COLUMN -->
+    <main class="center-col">
+      <!-- Top Center Banner -->
+      <div class="top-banner">
+        <img src="1234.png" alt="Be Strong Banner" />
+      </div>
+
+      <!-- Profile Centerpiece -->
+      <div class="hero-profile">
+        <img src="logo.png" alt="Poppy" class="hero-avatar" />
+        <h1 class="hero-name">Poppy</h1>
+        <span class="pill-tag">Just a Doll</span>
+        <span class="pill-tag">@brokenpoppy</span>
+
+        <div class="cta-row">
+          <a href="#" class="btn btn-primary">Join our Country</a>
+          <a href="#" class="btn btn-secondary">Zephyra Lore</a>
+        </div>
+
+        <!-- Twitch Card Under Join Our Country -->
+        <a href="https://twitch.tv" target="_blank" class="card social-card center-twitch">
+          <div class="avatar-wrap">
+            <img src="logo.png" alt="Poppy Twitch Avatar" />
+            <span class="badge-icon badge-twitch" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+              </svg>
+            </span>
           </div>
-          <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.25;">
-            <span style="font-size: 11px; color: #b5bac1;">Twitch</span>
-            <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Poppy</span>
-            <span style="font-size: 12px; color: #dbdee1;">@poppybrokendev</span>
+          <div class="social-meta">
+            <div class="platform">Twitch</div>
+            <div class="display-name">Poppy</div>
+            <div class="handle">@poppybrokendev</div>
           </div>
         </a>
       </div>
     </main>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="right-col">
+      <!-- MP4 Player -->
+      <div class="card video-card">
+        <h3>Featured Video</h3
   
         <div class="right-stack">
       <div class="card video-card">
