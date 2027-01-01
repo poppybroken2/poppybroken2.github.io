@@ -379,6 +379,63 @@
   color: #dbdee1;
 }
 
+        .twitch-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(24, 24, 28, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-width: 220px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .twitch-card:hover {
+    transform: translateY(-2px);
+    background: rgba(34, 34, 40, 0.9);
+  }
+
+  .twitch-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #9146FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .twitch-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .twitch-platform {
+    font-size: 11px;
+    color: #b8b8c2;
+  }
+
+  .twitch-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .twitch-handle {
+    font-size: 12px;
+    color: #d0d0d8;
+  }
+</style>
+    
       }
     </style>
   </head>
@@ -459,6 +516,30 @@
       </div>
     </main>
 
+    <div class="twitch-card-wrapper">
+  <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="twitch-card">
+    <div class="twitch-icon">
+      <!-- Twitch Glitch SVG Icon -->
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
+        <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+      </svg>
+    </div>
+    <div class="twitch-info">
+      <span class="twitch-platform">Twitch</span>
+      <span class="twitch-name">Poppy</span>
+      <span class="twitch-handle">@poppybrokendev</span>
+    </div>
+  </a>
+</div>
+
+<style>
+  .twitch-card-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px; /* Space below the Join / Lore buttons */
+    width: 100%;
+  }
+  
         <div class="right-stack">
       <div class="card video-card">
         <video autoplay loop muted playsinline controls>
