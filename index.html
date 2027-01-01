@@ -265,22 +265,62 @@
   width: 100%;
 }
 
+.quote-card {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  width: 100%;
+  flex: 1; /* Stretches to fill the remaining bottom space of your right column */
+  min-height: 220px; /* Ensures a tall box even if flex isn't on the parent */
+}
+
 .quote-card img {
   position: absolute;
-  inset: 0; /* Stretches top, right, bottom, left to 0 */
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top; /* Keeps her head/face from getting cut off */
+  object-position: center 20%; /* Keeps her face and upper body framed properly */
   display: block;
   z-index: 0;
 }
 
-    .quote-card p,
-.quote-card span {
+.quote-overlay {
   position: relative;
   z-index: 1;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85); /* Keeps white text readable */
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.55) 100%
+  ); /* Subtle dark tint at top and bottom so white text stays readable */
+}
+
+.quote-top {
+  align-self: flex-start;
+  max-width: 65%;
+  margin: 0;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.quote-bottom {
+  align-self: flex-end;
+  text-align: right;
+  max-width: 60%;
+  margin: 0;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
 }
     
     /* Responsive Stacking */
@@ -428,8 +468,11 @@
         </div>
       </a>
 
-      <!-- Poppy Flexing Card -->
       <div class="card quote-card">
-        <img src="banner.png" alt="Poppy flexing" />
-      </div>
+  <img src="banner.png" alt="Poppy flexing" />
+  <div class="quote-overlay">
+    <p class="quote-top">“A transfeminine body isn't made to shrink—”</p>
+    <p class="quote-bottom">“It's built to take up space.”</p>
+  </div>
+        </div>
     </aside>
