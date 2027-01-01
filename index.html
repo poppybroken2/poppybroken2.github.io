@@ -164,7 +164,18 @@
   object-position: 45% center;
 }
 
-.center-profile > img.logo {
+.center-profile {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 150px 24px 24px;
+  gap: 10px;
+}
+
+.center-profile > img.center-avatar {
   width: 120px;
   height: 120px;
   aspect-ratio: 1 / 1;
@@ -174,13 +185,6 @@
   display: block;
 }
 
-.right-side img,
-.right-side svg {
-  width: 24px;
-  height: 24px;
-  max-width: none;
-  flex-shrink: 0;
-}
 
       
 @media (max-width: 900px) {
