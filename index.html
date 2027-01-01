@@ -1,557 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poppy</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poppy | Profile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      /* Replace with your background flag/character artwork */
+      background: url("background.png") center/cover no-repeat fixed;
+      background-color: #7cc9f7;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr 280px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Shared Dark Card Style */
+    .card {
+      background: rgba(34, 34, 38, 0.94);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+    }
+
+    /* Social / Profile Mini Cards (Discord, Pronouns, Twitch) */
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.15s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .badge-icon {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+      border: 2px solid #222226;
+    }
+
+    .badge-discord { background: #5865F2; }
+    .badge-twitch { background: #9146FF; }
+
+    .social-meta .platform {
+      font-size: 11px;
+      color: #b5b5be;
+    }
+
+    .social-meta .display-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .social-meta .handle {
+      font-size: 12px;
+      color: #d4d4dc;
+    }
+
+    /* Info Cards */
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .card p, .card li {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e4e4ea;
+    }
+
+    .card p + p {
+      margin-top: 10px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+    }
+
+    .byf { color: #5bc0eb; }
+    .dni { color: #f26ca7; }
+
+    .card ul {
+      padding-left: 16px;
+    }
+
+    .card li {
+      margin-bottom: 4px;
+    }
+
+    /* Center Column */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Top Center Banner */
+    .top-banner {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      margin-bottom: 36px;
+    }
+
+    .top-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Main Profile Hero */
+    .hero-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ff6b8b;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .pill-tag {
+      background: rgba(34, 34, 38, 0.92);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #4e73df;
+    }
+
+    .btn-secondary {
+      background: rgba(34, 34, 38, 0.94);
+    }
+
+    /* Twitch Card Below CTA */
+    .center-twitch {
+      width: 240px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    /* Right Column MP4 Video Player */
+    .video-card {
+      padding: 12px;
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      background: #000;
+      outline: none;
+    }
+
+    .video-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #b5b5be;
+    }
+
+    /* Responsive Stacking */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
       }
-
-      body {
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        color: #ffffff;
-        background: url("bg.jpg") center / cover no-repeat fixed;
-        overflow-x: hidden;
-      }
-
-      .card {
-        background: rgba(24, 24, 28, 0.86);
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-        backdrop-filter: blur(6px);
-      }
-
-      /* Left column: Discord card, Pronouns.page link, then info card */
-      .left-stack {
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        z-index: 20;
-        width: 240px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .link-card {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 14px;
-        color: #ffffff;
-        text-decoration: none;
-        transition: transform 0.15s ease, background 0.15s ease;
-      }
-
-      .link-card:hover {
-        transform: translateY(-2px);
-        background: rgba(34, 34, 40, 0.94);
-      }
-
-      .discord-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        object-fit: cover;
-        flex-shrink: 0;
-      }
-
-      .pronouns-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: #c71585;
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 13px;
-        flex-shrink: 0;
-      }
-
-      .card-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.25;
-        min-width: 0;
-      }
-
-      .card-label {
-        font-size: 11px;
-        color: #b5bac1;
-      }
-
-      .card-name {
-        font-size: 15px;
-        font-weight: 700;
-      }
-
-      .card-handle {
-        font-size: 12px;
-        color: #dbdee1;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .info-card {
-        padding: 18px 16px;
-        font-size: 13px;
-        line-height: 1.45;
-        color: #e6e6eb;
-      }
-
-      .info-card h2 {
-        font-size: 14px;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 10px;
-      }
-
-      .info-card p + p {
-        margin-top: 10px;
-      }
-
-      .byf-dni-group + .byf-dni-group {
-        margin-top: 12px;
-      }
-
-      .byf-dni-label {
-        font-size: 13px;
-        font-weight: 700;
-        margin-bottom: 5px;
-      }
-
-      .byf-label {
-        color: #5bcefa;
-      }
-
-      .dni-label {
-        color: #f5a9b8;
-      }
-
-      .info-card ul {
-        padding-left: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
- .top-banner {
-    width: 100%;
-    height: 180px;
-    border-radius: 16px;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-  }
-
-  .top-banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Prevents distortion while filling the stretched width */
-    object-position: center;
-  }
-
-        
-      /* Make it stack normally on mobile screens */
-      @media (max-width: 900px) {
-        .upper-banner {
-          position: static;
-          transform: none;
-          width: 100%;
-          max-width: 520px;
-          margin-bottom: 16px;
-        }
-      }
-
-     
-      .center-profile {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 24px;
-        gap: 10px;
-      }
-
-      .center-avatar {
-        width: 96px;
-        height: 96px;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      }
-
-      .center-name {
-        font-size: 32px;
-        font-weight: 800;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      }
-
-      .pill {
-        display: inline-block;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(24, 24, 28, 0.86);
-        font-size: 12px;
-        color: #f2f2f5;
-      }
-
-      .button-row {
-        display: flex;
-        gap: 10px;
-        margin-top: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .btn {
-        padding: 10px 16px;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 600;
-        color: #ffffff;
-        text-decoration: none;
-      }
-
-      .btn-discord {
-        background: #5865f2;
-      }
-
-      .btn-dark {
-        background: rgba(24, 24, 28, 0.9);
-      }
-
-      /* Right column: Top-right video card, About my Country, Alysia badge, and wider bottom banner */
-      .right-stack {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        bottom: 16px;
-        z-index: 20;
-        width: 240px;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end; /* Keeps upper cards aligned to the right edge */
-        gap: 12px;
-      }
-
-      .video-card {
+      .left-col, .right-col {
+        max-width: 480px;
         width: 100%;
-        padding: 10px;
-        flex-shrink: 0;
+        margin: 0 auto;
       }
+    }
+  </style>
+</head>
+<body>
 
-      .video-card video,
-      .video-card iframe {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border: 0;
-        border-radius: 10px;
-        display: block;
-        background: #000000;
-      }
-
-      .right-card {
-        width: 100%;
-        padding: 18px 16px;
-        font-size: 13px;
-        line-height: 1.45;
-        color: #e6e6eb;
-        flex-shrink: 0;
-      }
-
-      .right-card h2 {
-        font-size: 14px;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 10px;
-      }
-
-      .right-card ul {
-        padding-left: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      /* Queen of Country Alysia badge stacked above the photo */
-      .queen-badge {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 12px;
-        font-size: 12px;
-        line-height: 1.25;
-        flex-shrink: 0;
-      }
-
-      .queen-badge img {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        object-fit: cover;
-        flex-shrink: 0;
-      }
-
- .bottom-photo-card {
-  flex: 1;
-  width: 390px; /* Narrowed slightly so it doesn't cover the main character's cape */
-  min-height: 250px;
-  background-color: #16304c; /* Matches the dark blue background of the artwork */
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
-}
-
-.bottom-photo-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* Keeps the full image and all text visible without cropping */
-  display: block;
-}
-
-      /* Bottom-left flag + music button */
-      .bottom-left {
-        position: fixed;
-        bottom: 16px;
-        left: 16px;
-        z-index: 20;
-        display: flex;
-        align-items: flex-end;
-        gap: 12px;
-      }
-
-      .flag-img {
-        width: 96px;
-        height: auto;
-        border-radius: 4px;
-      }
-
-      .music-btn {
-        border: none;
-        cursor: pointer;
-        padding: 8px 14px;
-        border-radius: 8px;
-        background: rgba(24, 24, 28, 0.9);
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: 600;
-      }
-
-      /* Stack cleanly on small screens */
-      @media (max-width: 900px) {
-        .left-stack,
-        .right-stack,
-        .bottom-left {
-          position: static;
-          width: auto;
-          margin: 14px;
-        }
-
-        .right-stack {
-          align-items: stretch;
-        }
-
-        .center-profile {
-          min-height: auto;
-          padding: 32px 16px;
-        }
-
-        .corner-banner {
-          width: 100%;
-          max-height: none;
-          height: auto;
-        }
-        .friend-badge {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  font-size: 12px;
-  line-height: 1.25;
-  flex-shrink: 0;
-}
-
-.friend-badge img {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.friend-role {
-  font-size: 10px;
-  color: #b5bac1;
-}
-
-.friend-name {
-  font-weight: 700;
-}
-
-.friend-handle {
-  font-size: 11px;
-  color: #dbdee1;
-}
-
-        .twitch-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: rgba(24, 24, 28, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 16px;
-    padding: 12px 20px;
-    text-decoration: none;
-    color: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    min-width: 220px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-    
-      }
-    </style>
-  </head>
-  <body>
-    <div class="left-stack">
-      <a
-        class="card link-card"
-        href="https://discord.com/users/1581308421788016693"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img src="logo.png" alt="Poppy Discord avatar" class="discord-avatar" />
-        <div class="card-text">
-          <span class="card-label">Discord</span>
-          <span class="card-name">Poppy</span>
-          <span class="card-handle">@brokenpoppy</span>
+  <div class="layout">
+    <!-- LEFT COLUMN -->
+    <aside class="left-col">
+      <a href="#" class="card social-card">
+        <div class="avatar-wrap">
+          <img src="logo.png" alt="Poppy Avatar" />
+          <span class="badge-icon badge-discord">D</span>
+        </div>
+        <div class="social-meta">
+          <div class="platform">Discord</div>
+          <div class="display-name">Poppy</div>
+          <div class="handle">@brokenpoppy</div>
         </div>
       </a>
 
-      <a
-        class="card link-card"
-        href="https://en.pronouns.page/@brokenpoppy"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <div class="pronouns-icon" aria-hidden="true">/</div>
-        <div class="card-text">
-          <span class="card-label">Pronouns.page</span>
-          <span class="card-name">she/her</span>
-          <span class="card-handle">@brokenpoppy</span>
+      <a href="#" class="card social-card">
+        <div class="avatar-wrap" style="background:#c2255c; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">
+          /
+        </div>
+        <div class="social-meta">
+          <div class="platform">Pronouns.page</div>
+          <div class="display-name">she/her</div>
+          <div class="handle">@brokenpoppy</div>
         </div>
       </a>
 
-      <section class="card info-card">
-        <h2>Transfeminine</h2>
+      <div class="card">
+        <h3>Transfeminine</h3>
         <p>
-          Transfeminine (often shortened to transfem) describes people assigned
-          male at birth whose gender identity is feminine, in whole or in part.
+          Transfeminine (often shortened to transfem) describes people assigned male at birth whose gender identity is feminine, in whole or in part.
         </p>
         <p>
-          It includes binary trans women as well as non-binary people who lean
-          toward femininity, and each person defines their own expression, style,
-          and pronouns.
+          It includes binary trans women as well as non-binary people who lean toward femininity, and each person defines their own expression, style, and pronouns.
         </p>
-      </section>
-     
-      <section class="card info-card">
-        <h2>BYF / DNI</h2>
-        <div class="byf-dni-group">
-          <h3 class="byf-dni-label byf-label">BYF:</h3>
-          <ul>
-            <li>18+ / SFW space</li>
-            <li>Lore &amp; fitness posts</li>
-            <li>Be kind &amp; respectful</li>
-          </ul>
-        </div>
-        <div class="byf-dni-group">
-          <h3 class="byf-dni-label dni-label">DNI:</h3>
-          <ul>
-            <li>Transphobia / hate speech</li>
-            <li>NSFW / creepy DMs</li>
-            <li>Drama &amp; negativity</li>
-          </ul>
-        </div>
-      </section>
-    
-    </div>
-
-    <main class="center-profile">
-      <img src="logo.png" alt="Poppy" class="center-avatar" />
-      <h1 class="center-name">Poppy</h1>
-      <span class="pill">Just a Doll</span>
-      <span class="pill">@brokenpoppy</span>
-
-      <div class="button-row">
-        <a class="btn btn-discord" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
-        <a class="btn btn-dark" href="https://discord.gg/rgx9MfHYS">Zephyra Lore</a>
       </div>
-    </main>
 
-     <!-- Upper Center Banner -->
-  <img src="1234.png" alt="Be Strong Banner" class="upper-banner">
+      <div class="card">
+        <h3>BYF / DNI</h3>
+        <div class="section-label byf">BYF:</div>
+        <ul>
+          <li>18+ / SFW space</li>
+          <li>Lore &amp; fitness posts</li>
+          <li>Be kind &amp; respectful</li>
+        </ul>
+        <div class="section-label dni">DNI:</div>
+        <ul>
+          <li>Transphobia / hate speech</li>
+          <li>NSFW / creepy DMs</li>
+          <li>Drama &amp; negativity</li>
+        </ul>
+      </div>
+    </aside>
 
-      <!-- Centered Twitch Card -->
-      <div style="display: flex; justify-content: center; margin-top: 8px; width: 100%;">
-        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 14px; background: rgba(24, 24, 28, 0.86); backdrop-filter: blur(6px); border-radius: 14px; padding: 12px 20px; text-decoration: none; color: #ffffff; min-width: 220px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);">
-          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: #9146FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
-              <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
-            </svg>
+    <!-- CENTER COLUMN -->
+    <main class="center-col">
+      <!-- Top Center Banner -->
+      <div class="top-banner">
+        <img src="1234.png" alt="Be Strong - Poppy The Small Dev" />
+      </div>
+
+      <!-- Profile Centerpiece -->
+      <div class="hero-profile">
+        <img src="logo.png" alt="Poppy" class="hero-avatar" />
+        <h1 class="hero-name">Poppy</h1>
+        <span class="pill-tag">Just a Doll</span>
+        <span class="pill-tag">@brokenpoppy</span>
+
+        <div class="cta-row">
+          <a href="#" class="btn btn-primary">Join our Country</a>
+          <a href="#" class="btn btn-secondary">Zephyra Lore</a>
+        </div>
+
+        <!-- Twitch Card Under Join Our Country -->
+        <a href="https://www.twitch.tv/poppybrokendev" target="_blank" class="card social-card center-twitch">
+          <div class="avatar-wrap">
+            <img src="logo.png" alt="Poppy Twitch Avatar" />
+            <span class="badge-icon badge-twitch">T</span>
           </div>
-          <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.25;">
-            <span style="font-size: 11px; color: #b5bac1;">Twitch</span>
-            <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Poppy</span>
-            <span style="font-size: 12px; color: #dbdee1;">@poppybrokendev</span>
+          <div class="social-meta">
+            <div class="platform">Twitch</div>
+            <div class="display-name">Poppy</div>
+            <div class="handle">@poppybrokendev</div>
           </div>
         </a>
       </div>
     </main>
-  
-        <div class="right-stack">
+
+    <!-- RIGHT COLUMN: MP4 PLAYER -->
+    <aside class="right-col">
       <div class="card video-card">
-        <video autoplay loop muted playsinline controls>
+        <h3>Featured Video</h3>
+        <video controls playsinline preload="metadata" poster="video-thumbnail.png">
           <source src="video.mp4.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video.
+          Your browser does not support the video tag.
         </video>
+        <p class="video-caption">Now playing: featured clip</p>
       </div>
+    </aside>
+  </div>
 
-
-      <aside class="card right-card">
-        <h2>About my Country</h2>
-        <ul>
-          <li>Name-Zephyra.</li>
-          <li>Our capital city is to be decided.</li>
-          <li>Queen of Our Kingdom is alysia.celeste.</li>
-        </ul>
-      </aside>
-
-      <div class="card queen-badge">
-        <img src="friend.png" alt="Alysia" />
-        <div>
-          <div style="font-size: 10px; color: #b5bac1;">Queen of Country</div>
-          <div style="font-weight: 700;">Alysia</div>
-          <div style="font-size: 11px; color: #dbdee1;">alysia.celeste</div>
-        </div>
-      </div>
-
-
-    <div class="bottom-photo-card">
-  <img src="banner.png" alt="Poppy flexing">
-</div>
+</body>
+</html>
