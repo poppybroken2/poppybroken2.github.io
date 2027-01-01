@@ -143,14 +143,34 @@
         gap: 4px;
       }
 
-  .top-banner {
-      width: 100%;
-      max-width: 540px;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-      margin-bottom: 36px;
-    }
+ .top-banner {
+    width: 100%;
+    height: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .top-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents distortion while filling the stretched width */
+    object-position: center;
+  }
+
+        
+      /* Make it stack normally on mobile screens */
+      @media (max-width: 900px) {
+        .upper-banner {
+          position: static;
+          transform: none;
+          width: 100%;
+          max-width: 520px;
+          margin-bottom: 16px;
+        }
+      }
+
      
       .center-profile {
         min-height: 100vh;
@@ -211,11 +231,6 @@
         background: rgba(24, 24, 28, 0.9);
       }
 
-      .center-twitch {
-      width: 240px;
-      margin-top: 14px;
-      text-align: left;
-        
       /* Right column: Top-right video card, About my Country, Alysia badge, and wider bottom banner */
       .right-stack {
         position: fixed;
@@ -489,22 +504,21 @@
       </div>
     </main>
 
- <main class="center-col">
-      <!-- Top Center Banner -->
-      <div class="top-banner">
-        <img src="1234.png" alt="Be Strong - Poppy The Small Dev" />
-      </div>
+     <!-- Upper Center Banner -->
+  <img src="1234.png" alt="Be Strong Banner" class="upper-banner">
 
       <!-- Centered Twitch Card -->
-       <a href="https://www.twitch.tv/poppybrokendev" target="_blank" class="card social-card center-twitch">
-          <div class="avatar-wrap">
-            <img src="poppy-avatar.png" alt="Poppy Twitch Avatar" />
-            <span class="badge-icon badge-twitch">T</span>
+      <div style="display: flex; justify-content: center; margin-top: 8px; width: 100%;">
+        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 14px; background: rgba(24, 24, 28, 0.86); backdrop-filter: blur(6px); border-radius: 14px; padding: 12px 20px; text-decoration: none; color: #ffffff; min-width: 220px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: #9146FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
+              <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+            </svg>
           </div>
-          <div class="social-meta">
-            <div class="platform">Twitch</div>
-            <div class="display-name">Poppy</div>
-            <div class="handle">@poppybrokendev</div>
+          <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.25;">
+            <span style="font-size: 11px; color: #b5bac1;">Twitch</span>
+            <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Poppy</span>
+            <span style="font-size: 12px; color: #dbdee1;">@poppybrokendev</span>
           </div>
         </a>
       </div>
