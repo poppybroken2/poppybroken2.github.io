@@ -257,20 +257,25 @@
     }
 
 .quote-card {
- padding: 0;
+  position: relative;
+  padding: 0;
   overflow: hidden;
-  border-radius: 16px; /* Matches the rounded corners of your other cards */
-  display: flex;
+  border-radius: 16px;
+  height: 220px; /* Adjust to match the height you want */
+  width: 100%;
 }
-
 
 .quote-card img {
- width: 100%;
+  position: absolute;
+  inset: 0; /* Stretches top, right, bottom, left to 0 */
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center; /* Keeps the character centered while cropping excess edges */
+  object-position: center top; /* Keeps her head/face from getting cut off */
   display: block;
+  z-index: 0;
 }
+
     /* Responsive Stacking */
     @media (max-width: 960px) {
       .layout {
