@@ -257,16 +257,20 @@
     }
 
 .quote-card {
-  background-color: #212126; /* Matches your dark card theme */
+ padding: 0;
   overflow: hidden;
+  border-radius: 16px; /* Matches the rounded corners of your other cards */
+  display: flex;
 }
+
 
 .quote-card img {
-  width: 100%;
+ width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center; /* Keeps the character centered while cropping excess edges */
+  display: block;
 }
-
     /* Responsive Stacking */
     @media (max-width: 960px) {
       .layout {
