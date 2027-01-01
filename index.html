@@ -144,12 +144,29 @@
       }
 
       .upper-banner {
-      max-width: 520px;
-      width: 90%;
-      margin-top: 24px;
-      border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-       }
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 460px;
+        width: calc(100% - 540px); /* Leaves space for the 240px left & right columns */
+        height: auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        z-index: 15;
+      }
+
+      /* Make it stack normally on mobile screens */
+      @media (max-width: 900px) {
+        .upper-banner {
+          position: static;
+          transform: none;
+          width: 100%;
+          max-width: 520px;
+          margin-bottom: 16px;
+        }
+      }
+
      
       .center-profile {
         min-height: 100vh;
@@ -497,22 +514,36 @@
       <a href="#" class="btn" style="background: #18181c;">Zephyra Lore</a>
     </div>
 
-    <!-- Centered Twitch Card -->
-    <div style="display: flex; justify-content: center; margin-top: 16px; width: 100%;">
-      <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 14px; background: rgba(24, 24, 28, 0.78); backdrop-filter: blur(8px); border-radius: 16px; padding: 12px 20px; text-decoration: none; color: #ffffff; min-width: 220px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);">
-        <div style="width: 44px; height: 44px; border-radius: 50%; background-color: #9146FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
-            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
-          </svg>
-        </div>
-        <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.25;">
-          <span style="font-size: 11px; color: #b8b8c2;">Twitch</span>
-          <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Poppy</span>
-          <span style="font-size: 12px; color: #d0d0d8;">@poppybrokendev</span>
-        </div>
-      </a>
-    </div>
-  </div>
+<main class="center-profile">
+      <!-- Upper Center Banner -->
+      <img src="strong-banner.png" alt="Be Strong - Poppy The Small Dev" class="upper-banner" />
+
+      <img src="logo.png" alt="Poppy" class="center-avatar" />
+      <h1 class="center-name">Poppy</h1>
+      <span class="pill">Just a Doll</span>
+      <span class="pill">@brokenpoppy</span>
+
+      <div class="button-row">
+        <a class="btn btn-discord" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
+        <a class="btn btn-dark" href="https://discord.gg/rgx9MfHYS">Zephyra Lore</a>
+      </div>
+
+      <!-- Centered Twitch Card -->
+      <div style="display: flex; justify-content: center; margin-top: 8px; width: 100%;">
+        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 14px; background: rgba(24, 24, 28, 0.86); backdrop-filter: blur(6px); border-radius: 14px; padding: 12px 20px; text-decoration: none; color: #ffffff; min-width: 220px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: #9146FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
+              <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.25;">
+            <span style="font-size: 11px; color: #b5bac1;">Twitch</span>
+            <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Poppy</span>
+            <span style="font-size: 12px; color: #dbdee1;">@poppybrokendev</span>
+          </div>
+        </a>
+      </div>
+    </main>
   
         <div class="right-stack">
       <div class="card video-card">
