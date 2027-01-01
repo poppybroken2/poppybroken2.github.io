@@ -14,7 +14,7 @@
 
     body {
       min-height: 100vh;
-      background: url("bg.png") center/cover no-repeat fixed;
+      background: url("bg.jpg") center/cover no-repeat fixed;
       background-color: #7cc9f7;
       color: #ffffff;
       padding: 20px;
@@ -262,13 +262,14 @@
   box-sizing: border-box;
 }
 
-.quote-card p,
-.quote-card span {
-  position: static; /* remove negative left/right offsets if used */
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: break-word;
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Keeps all text inside the image visible */
+  object-position: center;
+  display: block;
 }
+
 
     /* Responsive Stacking */
     @media (max-width: 960px) {
