@@ -246,6 +246,153 @@
       color: #b5b5be;
     }
 
+    
+      .right-card {
+        width: 100%;
+        padding: 18px 16px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #e6e6eb;
+        flex-shrink: 0;
+      }
+
+      .right-card h2 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+
+      .right-card ul {
+        padding-left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* Queen of Country Alysia badge stacked above the photo */
+      .queen-badge {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        font-size: 12px;
+        line-height: 1.25;
+        flex-shrink: 0;
+      }
+
+      .queen-badge img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+ .bottom-photo-card {
+  flex: 1;
+  width: 390px; /* Narrowed slightly so it doesn't cover the main character's cape */
+  min-height: 250px;
+  background-color: #16304c; /* Matches the dark blue background of the artwork */
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.bottom-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Keeps the full image and all text visible without cropping */
+  display: block;
+}
+
+      /* Bottom-left flag + music button */
+      .bottom-left {
+        position: fixed;
+        bottom: 16px;
+        left: 16px;
+        z-index: 20;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .flag-img {
+        width: 96px;
+        height: auto;
+        border-radius: 4px;
+      }
+
+      .music-btn {
+        border: none;
+        cursor: pointer;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: rgba(24, 24, 28, 0.9);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Stack cleanly on small screens */
+      @media (max-width: 900px) {
+        .left-stack,
+        .right-stack,
+        .bottom-left {
+          position: static;
+          width: auto;
+          margin: 14px;
+        }
+
+        .right-stack {
+          align-items: stretch;
+        }
+
+        .center-profile {
+          min-height: auto;
+          padding: 32px 16px;
+        }
+
+        .corner-banner {
+          width: 100%;
+          max-height: none;
+          height: auto;
+        }
+        .friend-badge {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.friend-badge img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.friend-role {
+  font-size: 10px;
+  color: #b5bac1;
+}
+
+.friend-name {
+  font-weight: 700;
+}
+
+.friend-handle {
+  font-size: 11px;
+  color: #dbdee1;
+}
+
     /* Responsive Stacking */
     @media (max-width: 960px) {
       .layout {
