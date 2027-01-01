@@ -164,7 +164,7 @@
   object-position: 45% center;
 }
 
-.center-profile {
+.center-profile > img.logo {
   width: 120px;
   height: 120px;
   aspect-ratio: 1 / 1;
@@ -172,6 +172,15 @@
   object-fit: cover;
   flex-shrink: 0;
   display: block;
+}
+
+.right-side img,
+.right-side svg {
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  flex-shrink: 0;
+}
 
       
 @media (max-width: 900px) {
