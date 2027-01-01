@@ -268,12 +268,11 @@ flex: 1;
 }
 
 .quote-card img {
- display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
+ width: 100%;
+  height: auto; /* Lets the card grow to fit the image's natural height */
   object-fit: contain;
-
+  display: block;
+}
 
     /* Responsive Stacking */
     @media (max-width: 960px) {
