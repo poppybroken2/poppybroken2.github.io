@@ -144,121 +144,50 @@
       }
 
 .top-banner {
-  width: 100%;
-  max-width: 580px;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  max-height: 120px;
   border-radius: 16px;
   overflow: hidden;
-  margin: 0 auto 20px;
+  z-index: 10;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .top-banner img {
   width: 100%;
-  height: auto;
+  height: 120px;
   display: block;
   object-fit: cover;
-}
-        
-      /* Make it stack normally on mobile screens */
-      @media (max-width: 900px) {
-        .upper-banner {
-          position: static;
-          transform: none;
-          width: 100%;
-          max-width: 520px;
-          margin-bottom: 16px;
-        }
-      }
-
-     
-      .center-profile {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 24px;
-        gap: 10px;
-      }
-
-      .center-avatar {
-        width: 96px;
-        height: 96px;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      }
-
-      .center-name {
-        font-size: 32px;
-        font-weight: 800;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      }
-
-      .pill {
-        display: inline-block;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(24, 24, 28, 0.86);
-        font-size: 12px;
-        color: #f2f2f5;
-      }
-
-      .button-row {
-        display: flex;
-        gap: 10px;
-        margin-top: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-.twitch-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(28, 28, 32, 0.92);
-  padding: 12px 18px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: #ffffff;
-  width: fit-content;
-  min-width: 240px;
-  margin: 12px auto 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
+  object-position: 45% center;
 }
 
-.twitch-card:hover {
-  transform: translateY(-2px);
-}
-
-.twitch-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.twitch-info {
+.center-profile {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  text-align: left;
-  line-height: 1.25;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 150px 24px 24px;
+  gap: 10px;
 }
 
-.twitch-label {
-  font-size: 0.72rem;
-  color: #a1a1aa;
-}
+@media (max-width: 900px) {
+  .top-banner {
+    position: static;
+    transform: none;
+    width: calc(100% - 28px);
+    max-width: 520px;
+    margin: 14px auto 0;
+  }
 
-.twitch-name {
-  font-size: 0.95rem;
-  color: #ffffff;
-}
-
-.twitch-handle {
-  font-size: 0.78rem;
-  color: #d4d4d8;
+  .center-profile {
+    min-height: auto;
+    padding: 24px 16px;
+  }
 }
 
       .btn {
@@ -542,8 +471,8 @@
 <div class="top-banner">
   <img src="1234.png" alt="Be Strong Banner" />
 </div>
-
-    <main class="center-profile">
+  
+  <main class="center-profile">
       <img src="logo.png" alt="Poppy" class="center-avatar" />
       <h1 class="center-name">Poppy</h1>
       <span class="pill">Just a Doll</span>
@@ -553,15 +482,17 @@
         <a class="btn btn-discord" href="https://discord.gg/rgx9MfHYS">Join our Country</a>
         <a class="btn btn-dark" href="https://discord.gg/rgx9MfHYS">Zephyra Lore</a>
       </div>
+
+      <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="twitch-card">
+        <img src="logo.png" alt="Poppy" class="twitch-avatar" />
+        <div class="twitch-info">
+          <span class="twitch-label">Twitch</span>
+          <strong class="twitch-name">Poppy</strong>
+          <span class="twitch-handle">@poppybrokendev</span>
+        </div>
+      </a>
     </main>
-  <a href="https://twitch.tv" target="_blank" class="twitch-card">
-  <img src="logo.png" alt="Poppy" class="twitch-avatar" />
-  <div class="twitch-info">
-    <span class="twitch-label">Twitch</span>
-    <strong class="twitch-name">Poppy</strong>
-    <span class="twitch-handle">@poppybrokendev</span>
-  </div>
-</a>
+
   
         <div class="right-stack">
       <div class="card video-card">
@@ -590,7 +521,10 @@
         </div>
       </div>
 
+      <div class="bottom-photo-card">
+        <img src="banner.png" alt="Poppy flexing" />
+      </div>
+    </div>
+  </body>
+</html>
 
-    <div class="bottom-photo-card">
-  <img src="banner.png" alt="Poppy flexing">
-</div>
