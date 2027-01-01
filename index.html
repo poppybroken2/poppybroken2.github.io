@@ -1,264 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poppy</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poppy | Profile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url("background.png") center/cover no-repeat fixed;
+      background-color: #7cc9f7;
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr 280px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Shared Dark Card Style */
+    .card {
+      background: rgba(34, 34, 38, 0.94);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+    }
+
+    /* Social / Profile Mini Cards */
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.15s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .pronouns-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #c2255c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .badge-icon {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #222226;
+    }
+
+    .badge-discord { background: #5865F2; }
+    .badge-twitch { background: #9146FF; }
+
+    .social-meta .platform {
+      font-size: 11px;
+      color: #b5b5be;
+    }
+
+    .social-meta .display-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .social-meta .handle {
+      font-size: 12px;
+      color: #d4d4dc;
+    }
+
+    /* Info Cards */
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .card p, .card li {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e4e4ea;
+    }
+
+    .card p + p {
+      margin-top: 10px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+    }
+
+    .byf { color: #5bc0eb; }
+    .dni { color: #f26ca7; }
+
+    .card ul {
+      padding-left: 16px;
+    }
+
+    .card li {
+      margin-bottom: 4px;
+    }
+
+    /* Center Column */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Top Center Banner */
+    .top-banner {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      margin-bottom: 32px;
+    }
+
+    .top-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Main Profile Hero */
+    .hero-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ff6b8b;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .pill-tag {
+      background: rgba(34, 34, 38, 0.92);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #4e73df;
+    }
+
+    .btn-secondary {
+      background: rgba(34, 34, 38, 0.94);
+    }
+
+    /* Twitch Card Below CTA */
+    .center-twitch {
+      width: 240px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    /* Right Column MP4 Video Player & Cards */
+    .video-card {
+      padding: 12px;
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      background: #000;
+      outline: none;
+    }
+
+    .video-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #b5b5be;
+    }
+
+    .quote-card {
+      padding: 0;
+      overflow: hidden;
+      background: #1a2639;
+    }
+
+    .quote-card img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Responsive Stacking */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
       }
-
-      body {
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        color: #ffffff;
-        background: url("bg.jpg") center / cover no-repeat fixed;
-        overflow-x: hidden;
-      }
-
-      .card {
-        background: rgba(24, 24, 28, 0.86);
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-        backdrop-filter: blur(6px);
-      }
-
-      /* Left column: Discord card, Pronouns.page link, then info card */
-      .left-stack {
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        z-index: 20;
-        width: 240px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .link-card {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 14px;
-        color: #ffffff;
-        text-decoration: none;
-        transition: transform 0.15s ease, background 0.15s ease;
-      }
-
-      .link-card:hover {
-        transform: translateY(-2px);
-        background: rgba(34, 34, 40, 0.94);
-      }
-
-      .discord-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        object-fit: cover;
-        flex-shrink: 0;
-      }
-
-      .pronouns-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: #c71585;
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 13px;
-        flex-shrink: 0;
-      }
-
-      .card-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.25;
-        min-width: 0;
-      }
-
-      .card-label {
-        font-size: 11px;
-        color: #b5bac1;
-      }
-
-      .card-name {
-        font-size: 15px;
-        font-weight: 700;
-      }
-
-      .card-handle {
-        font-size: 12px;
-        color: #dbdee1;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .info-card {
-        padding: 18px 16px;
-        font-size: 13px;
-        line-height: 1.45;
-        color: #e6e6eb;
-      }
-
-      .info-card h2 {
-        font-size: 14px;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 10px;
-      }
-
-      .info-card p + p {
-        margin-top: 10px;
-      }
-
-      .byf-dni-group + .byf-dni-group {
-        margin-top: 12px;
-      }
-
-      .byf-dni-label {
-        font-size: 13px;
-        font-weight: 700;
-        margin-bottom: 5px;
-      }
-
-      .byf-label {
-        color: #5bcefa;
-      }
-
-      .dni-label {
-        color: #f5a9b8;
-      }
-
-      .info-card ul {
-        padding-left: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
- .top-banner {
-    width: 100%;
-    height: 180px;
-    border-radius: 16px;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-  }
-
-  .top-banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Prevents distortion while filling the stretched width */
-    object-position: center;
-  }
-
-        
-      /* Make it stack normally on mobile screens */
-      @media (max-width: 900px) {
-        .upper-banner {
-          position: static;
-          transform: none;
-          width: 100%;
-          max-width: 520px;
-          margin-bottom: 16px;
-        }
-      }
-
-     
-      .center-profile {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 24px;
-        gap: 10px;
-      }
-
-      .center-avatar {
-        width: 96px;
-        height: 96px;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      }
-
-      .center-name {
-        font-size: 32px;
-        font-weight: 800;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      }
-
-      .pill {
-        display: inline-block;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(24, 24, 28, 0.86);
-        font-size: 12px;
-        color: #f2f2f5;
-      }
-
-      .button-row {
-        display: flex;
-        gap: 10px;
-        margin-top: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .btn {
-        padding: 10px 16px;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 600;
-        color: #ffffff;
-        text-decoration: none;
-      }
-
-      .btn-discord {
-        background: #5865f2;
-      }
-
-      .btn-dark {
-        background: rgba(24, 24, 28, 0.9);
-      }
-
-      /* Right column: Top-right video card, About my Country, Alysia badge, and wider bottom banner */
-      .right-stack {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        bottom: 16px;
-        z-index: 20;
-        width: 240px;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end; /* Keeps upper cards aligned to the right edge */
-        gap: 12px;
-      }
-
-      .video-card {
+      .left-col, .right-col {
+        max-width: 480px;
         width: 100%;
-        padding: 10px;
-        flex-shrink: 0;
-      }
-
-      .video-card video,
-      .video-card iframe {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border: 0;
-        border-radius: 10px;
-        display: block;
-        background: #000000;
+        margin: 0 auto;
       }
 
       .right-card {
